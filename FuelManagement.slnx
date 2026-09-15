@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="FuelManagement.DAL/FuelManagement.DAL.csproj" />
+  <Project Path="FuelManagement.BLL/FuelManagement.BLL.csproj" />
+  <Project Path="FuelManagement.PL/FuelManagement.PL.csproj" />
+</Solution>
