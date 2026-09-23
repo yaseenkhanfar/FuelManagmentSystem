@@ -31,7 +31,15 @@ app.Use(async (context, next) => {
 });
 if (!app.Environment.IsDevelopment()) app.UseHsts();
 app.UseHttpsRedirection();
-app.UseDefaultFiles(); app.UseStaticFiles();
+app.UseDefaultFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = context =>
+    {
+        // Revalidate the app shell and assets so UI updates appear after a reload.
+        context.Context.Response.Headers.CacheControl = "no-cache";
+    }
+});
 app.UseRouting(); app.UseRateLimiter(); app.UseAuthentication(); app.UseAuthorization();
 app.MapControllers();
 if (args.Contains("--initialize"))

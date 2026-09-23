@@ -23,6 +23,7 @@ public class AccountController(SignInManager<ApplicationUser> signIn, UserManage
         var user = await users.FindByEmailAsync(r.Email);
         if (user == null || !user.IsActive || (user.CompanyId.HasValue && !await db.Companies.AnyAsync(x => x.CompanyId == user.CompanyId && x.IsActive)))
             return Unauthorized(new { message = "Invalid credentials or inactive account." });
+
         var result = await signIn.PasswordSignInAsync(user, r.Password, false, true);
         return result.Succeeded ? Ok(new { message = "Signed in." }) : Unauthorized(new { message = "Invalid credentials or inactive account." });
     }

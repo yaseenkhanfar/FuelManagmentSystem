@@ -1,4 +1,4 @@
-# Fuel Management System
+# FLUENTA
 
 ASP.NET 10, SQL Server and ESP32 implementation following the KASHOP reference's
 PL/BLL/DAL architecture. [Reference analysis](docs/reference-analysis.md).
@@ -14,8 +14,8 @@ tests/FuelManagement.Tests/ Executable integration tests using actual SQL Server
 docs/                       Architecture, calibration, deployment and testing
 ```
 
-Browser → PL controller → BLL service → company-scoped DAL queries → SQL Server.
-ESP32 → separate device authentication → device service → telemetry/transactions.
+Browser â†’ PL controller â†’ BLL service â†’ company-scoped DAL queries â†’ SQL Server.
+ESP32 â†’ separate device authentication â†’ device service â†’ telemetry/transactions.
 There was no frontend in the reference. PL now serves a same-origin HTML/CSS/JS
 dashboard with login, companies, overview, tanks, transactions, users and devices.
 All dashboard values come from APIs. No Node build is required.
@@ -44,7 +44,8 @@ password, public registration, or sample fuel data. Existing passwords are not r
 The MDF and log are under `FuelManagement.PL/App_Data/` (ignored by Git).
 
 1. Sign in as system administrator and create a company with its login credentials.
-2. Select a company, or sign in as its administrator, to add tanks and RFID users.
+2. Sign in as the company administrator to add tanks and RFID users.
+   System administrators have a dedicated Companies screen for creating and editing companies.
 3. Keep tanks disabled until actual flow and level calibrations are entered.
 4. RFID format is `26:123456` or `34:12345678`: bit count and zero-padded hex payload
    excluding parity. New operator administrators require an email and password.
@@ -69,3 +70,28 @@ See [testing](docs/testing.md), [device protocol](docs/device-protocol.md), and
 The default firmware cannot energize outputs. Exact electrical details, GPIOs,
 calibration and physical stop behavior require the actual equipment. No ESP32 was
 connected or flashed, and software checks do not constitute physical commissioning.
+
+## Browser interface
+
+The UI defaults to Arabic (RTL), with Arabic/English switches on login and in the
+workspace. The language preference is saved in the browser. Styling lives in
+`FuelManagement.PL/wwwroot/app.css`; translations and the decorative flow-field
+background live in `i18n.js` and `particles.js`. Animation pauses off-screen and
+respects reduced-motion preferences.
+
+The supplied React/shadcn login design was adapted to the existing static frontend;
+React, TypeScript, Tailwind, and npm dependencies are not required to run this app.
+For a future React migration, scaffold a React/TypeScript frontend, initialize
+Tailwind and shadcn there, and use `src/components/ui` for reusable primitives
+with the `@` alias pointing to `src`. Keep API requests same-origin to preserve
+the existing cookie and CSRF authentication.
+
+## Arabic technical report
+
+[Ø§Ù„ØªÙ‚Ø±ÙŠØ± Ø§Ù„Ø¹Ø±Ø¨ÙŠ Ø§Ù„ÙƒØ§Ù…Ù„](docs/ar/project-report-ar.md) explains the project folders, backend, database, firmware, device protocol, and operating flow. [Open the formatted report](docs/ar/project-report-ar.html) for reading and printing.
+
+## Visual design
+
+FLUENTA uses a soft light-gray theme, the supplied fuel-drop symbol, violet primary
+actions, amber highlights, and self-hosted variable fonts. See
+[design tokens and font licenses](docs/design-system.md).
