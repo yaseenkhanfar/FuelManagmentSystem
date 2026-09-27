@@ -45,3 +45,9 @@ Full dashboard interaction and physical tests should be performed on setup.
 
 Also rehearse backups/restores and Azure staging before deployment. Compilation
 and API simulation do not establish hardware safety or calibrated accuracy.
+
+## React frontend migration
+
+See [React dashboard verification](react-dashboard.md#verification) for the Node
+contract tests and optional fixture-backed browser acceptance harness. Existing
+backend tests and all physical/manual acceptance requirements above still apply.

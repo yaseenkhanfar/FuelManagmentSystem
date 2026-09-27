@@ -18,7 +18,7 @@ Browser â†’ PL controller â†’ BLL service â†’ company-scoped DAL 
 ESP32 â†’ separate device authentication â†’ device service â†’ telemetry/transactions.
 There was no frontend in the reference. PL now serves a same-origin HTML/CSS/JS
 dashboard with login, companies, overview, tanks, transactions, users and devices.
-All dashboard values come from APIs. No Node build is required.
+All dashboard values come from APIs. The dashboard is a React SPA; compiled assets are checked in. See [React architecture and build instructions](docs/react-dashboard.md).
 
 ## Run locally (PowerShell)
 
@@ -57,7 +57,7 @@ The MDF and log are under `FuelManagement.PL/App_Data/` (ignored by Git).
 
 ```powershell
 dotnet run --project tests/FuelManagement.Tests
-node --check FuelManagement.PL/wwwroot/app.js
+npm test --prefix FuelManagement.PL/ClientApp
 pio run --project-dir firmware
 ```
 
@@ -75,16 +75,13 @@ connected or flashed, and software checks do not constitute physical commissioni
 
 The UI defaults to Arabic (RTL), with Arabic/English switches on login and in the
 workspace. The language preference is saved in the browser. Styling lives in
-`FuelManagement.PL/wwwroot/app.css`; translations and the decorative flow-field
-background live in `i18n.js` and `particles.js`. Animation pauses off-screen and
-respects reduced-motion preferences.
+`FuelManagement.PL/wwwroot/app.css`; React components, translations and the decorative
+background live in `FuelManagement.PL/ClientApp/src`. Animation pauses off-screen and
+respects reduced-motion preferences. Existing Identity cookies and CSRF are preserved.
 
-The supplied React/shadcn login design was adapted to the existing static frontend;
-React, TypeScript, Tailwind, and npm dependencies are not required to run this app.
-For a future React migration, scaffold a React/TypeScript frontend, initialize
-Tailwind and shadcn there, and use `src/components/ui` for reusable primitives
-with the `@` alias pointing to `src`. Keep API requests same-origin to preserve
-the existing cookie and CSRF authentication.
+Before publishing frontend changes, run `npm ci --prefix FuelManagement.PL/ClientApp`
+and `npm run build --prefix FuelManagement.PL/ClientApp`. See
+[React dashboard](docs/react-dashboard.md) for routing, security and verification details.
 
 ## Arabic technical report
 

@@ -7,3 +7,4 @@
 *.user
 TestResults/
 .tools/
+**/node_modules/

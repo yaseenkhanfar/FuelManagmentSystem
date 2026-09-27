@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="390 208 600 570" width="64" height="64">
+  <title>FLUENTA</title>
+  <defs>
+    <linearGradient id="upper" x1="485" y1="290" x2="943" y2="345" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111b24"/>
+      <stop offset="1" stop-color="#44515b"/>
+    </linearGradient>
+    <linearGradient id="lower" x1="585" y1="540" x2="853" y2="413" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101a23"/>
+      <stop offset="1" stop-color="#46535d"/>
+    </linearGradient>
+    <radialGradient id="amber" cx="459" cy="442" r="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ba6500"/>
+      <stop offset="1" stop-color="#ba6500" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="drop" x1="441" y1="560" x2="605" y2="654" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffbf00"/>
+      <stop offset="0.42" stop-color="#f49b00"/>
+      <stop offset="0.8" stop-color="#c15b00"/>
+      <stop offset="1" stop-color="#8e3700"/>
+    </linearGradient>
+  </defs>
+  <path id="top" fill="url(#upper)" d="M459 460 461 383C462 304 523 246 597 245L905 244C936 244 955 240 965 230 933 310 876 361 784 362L606 362C541 362 496 397 459 460Z"/>
+  <path fill="url(#amber)" d="M459 460 461 383C462 304 523 246 597 245L905 244C936 244 955 240 965 230 933 310 876 361 784 362L606 362C541 362 496 397 459 460Z"/>
+  <path fill="url(#lower)" d="M550 422C557 411 581 411 603 412L797 412C824 412 847 410 860 406 837 485 786 534 704 547 684 551 673 551 674 563 678 636 663 693 620 731 651 695 663 651 654 609 647 570 617 536 591 502 568 472 540 436 550 422Z"/>
+  <path fill="url(#drop)" d="M520 427C526 481 559 527 589 569 618 610 638 645 622 688 610 727 570 754 527 754 471 756 430 724 417 677 404 633 418 595 440 556 466 510 495 464 520 427Z"/>
+  <path fill="#ffd547" fill-opacity="0.55" d="M508 460C484 518 450 564 436 609 425 644 430 675 449 695 421 675 416 647 428 610 445 558 485 499 508 460Z"/>
+  <path fill="#fff" d="M466 552C446 601 442 649 476 698 447 686 432 665 434 638 435 610 449 577 466 552Z"/>
+</svg>
